@@ -1,23 +1,1934 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-*{box-sizing:border-box}body{margin:0;background:#101d20;color:#fff;font:15px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.48}header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;gap:10px}header b{font-size:25px;letter-spacing:3px}small{opacity:.8}button.control{border:1px solid #ffffff55;background:#173c39;border-radius:12px;padding:10px 15px;font-weight:800}.table{height:650px;position:relative;overflow:hidden;border:9px solid #6a4026;border-radius:32px;background-color:#b78551;background-image:radial-gradient(#64401d77 1px,transparent 2px),radial-gradient(#f5d5a577 1px,transparent 2px),radial-gradient(ellipse at center,#e5b879 0%,#b78551 55%,#76502e 100%);background-size:7px 9px,11px 13px,100% 100%;box-shadow:inset 0 0 35px #3d220b99;isolation:isolate}.watermark{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);font-weight:1000;font-size:clamp(50px,10vw,140px);color:#6a402622;pointer-events:none}.seat{position:absolute;display:flex;align-items:center;gap:9px;z-index:2}.top{top:15px;left:50%;transform:translateX(-50%);flex-direction:column}.left{left:15px;top:43%;transform:translateY(-50%);flex-direction:column}.right{right:15px;top:43%;transform:translateY(-50%);flex-direction:column}.avatar{display:flex;align-items:center;gap:9px;background:#15332fee;border:2px solid #c7a77a;border-radius:14px;padding:7px 12px;box-shadow:0 4px 10px #0004}.avatar.active{border-color:#eaff9c;box-shadow:0 0 18px #eaff9c}.face{display:grid;place-items:center;background:#37675c;border-radius:50%;width:37px;height:37px;font-size:23px}.fan{display:flex;justify-content:center;padding:4px 15px;min-height:55px}.mini{width:40px;height:58px;margin-left:-18px;transform-origin:bottom center}.mini:first-child{margin-left:0}.back{background:repeating-linear-gradient(135deg,#163632 0 9px,#20534b 9px 18px);border:3px solid #fff4d8;border-radius:9px;box-shadow:2px 3px 5px #0006;display:grid;place-items:center}.back svg{width:65%;height:65%}.center{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:3}.piles{display:flex;align-items:center;gap:22px}.deck{width:96px;height:132px;box-shadow:4px 4px #79644c,7px 7px #f2dfbd,10px 10px #53422e;position:relative}.deck span{position:absolute;bottom:7px;font-size:11px;font-weight:bold}.card{width:96px;height:136px;border:4px solid #fff3d9;border-radius:13px;background:var(--c);color:white;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px;box-shadow:0 5px 9px #0007;flex-shrink:0;text-shadow:0 1px 2px #0006;overflow:hidden}.card:before{content:'';position:absolute;inset:14px 5px;border:1px solid #ffffff50;border-radius:50%;transform:rotate(25deg);background:#ffffff12;pointer-events:none}.card>*{position:relative}.number{position:absolute;top:5px;left:7px;font-size:13px;font-weight:900}.symbol{font-size:40px;line-height:1;font-weight:900}.name{font-size:11px;font-weight:bold;text-align:center;margin-top:6px;overflow-wrap:anywhere}.family{font-size:9px;text-align:center;margin-top:4px}.bottom{position:absolute;bottom:10px;left:8%;right:8%;z-index:5;text-align:center}.hand{display:flex;justify-content:center;align-items:flex-end;overflow-x:auto;padding:17px 12px 10px;min-height:169px}.hand .card{margin-left:-13px;transition:transform .15s,filter .15s}.hand .card:first-child{margin-left:0}.hand .card:enabled:hover,.hand .card:focus-visible{transform:translateY(-13px) rotate(0deg)!important;z-index:20;filter:brightness(1.17)}.hand .card:disabled{opacity:1;filter:brightness(.68) saturate(.7)}.hand .card:enabled{outline:2px solid #efffa5;outline-offset:-5px}.status{background:#17322deb;padding:8px 15px;border-radius:20px;font-weight:bold;text-align:center;max-width:300px}.actions{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap}.atom{background:#b92c42!important;border:2px solid #ffe6a9!important;border-radius:50%!important;padding:12px!important;transform:rotate(-7deg)}.atom.on{background:#277d46!important}.me{display:inline-flex;margin-top:4px}.modal{position:absolute;inset:0;background:#061918bb;z-index:50;display:grid;place-items:center}.modal[hidden]{display:none}.panel{background:#173a36;border:2px solid #e2c298;border-radius:20px;padding:24px;max-width:min(90%,440px);text-align:center}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choices button{padding:9px;border:1px solid #fff8;border-radius:8px}footer{display:flex;justify-content:space-between;gap:8px;padding:9px 15px;color:#c3d6d0}.sidefan{max-width:100px;flex-wrap:wrap}.sidefan .mini{width:32px;height:47px}@media(max-width:650px){header b{font-size:18px}header{padding:8px}.table{height:650px;border-width:5px}.left{left:3px}.right{right:3px}.avatar{padding:4px;gap:4px;font-size:11px}.face{width:25px;height:25px;font-size:17px}.sidefan{max-width:55px}.sidefan .mini{width:24px;height:35px;margin-left:-14px}.center{top:43%}.piles{gap:12px}.card,.deck{width:75px;height:110px}.symbol{font-size:32px}.name{font-size:10px}.bottom{left:2%;right:2%}.hand{justify-content:safe center;min-height:145px}.hand .card{margin-left:-4px}.status{font-size:12px;max-width:190px}footer{font-size:11px}}
 
-.avatar{transition:border-color .3s,box-shadow .3s}.hand .card{transition:transform .24s cubic-bezier(.2,.8,.2,1),filter .24s}.deck{transition:transform .2s,filter .2s}.deck:enabled:hover{transform:translateY(-5px);filter:brightness(1.15)}.timer-wrap{width:180px;height:7px;background:#17322d88;border-radius:8px;overflow:hidden}.timer-fill{height:100%;width:100%;background:#e8ffad;transform-origin:left;transition:transform .1s linear}.timer-label{font-size:12px;font-weight:bold;text-shadow:0 1px 3px #333}.timer-wrap[hidden],.timer-label[hidden]{display:none}.flight{position:absolute!important;z-index:40!important;pointer-events:none; margin:0!important;will-change:transform;transition:none!important}.hand .card.new-card{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:0;translate:0 25px}to{opacity:1;translate:0 0}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style><header><div><b>⚗ CHEMUNO</b><br><small>THE PERIODIC CARD GAME</small></div><div><button class="control" onclick="rules()">Reglas</button> <button class="control" onclick="start()">Nueva partida</button></div></header><main class="table"><div class="watermark">CHEMUNO</div><div id="top" class="seat top"></div><div id="left" class="seat left"></div><div id="right" class="seat right"></div><div class="center"><div id="direction" class="status"></div><div class="piles"><button id="deck" class="back deck" onclick="draw()" aria-label="Robar carta"></button><div id="pile"></div></div><div id="status" class="status" aria-live="polite"></div><div id="clocklabel" class="timer-label" hidden></div><div id="clock" class="timer-wrap" hidden><div id="clockfill" class="timer-fill"></div></div></div><div class="bottom"><div class="actions"><button id="pass" class="control" onclick="pass()">Pasar turno</button><button id="atom" class="control atom" onclick="callAtom()">¡ÁTOMO!</button></div><div id="hand" class="hand"></div><div id="me" class="avatar me"></div></div><div id="modal" class="modal" hidden><div id="panel" class="panel"></div></div></main><footer><span id="log"></span><b>WORLDGINEER</b></footer><script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHEMUNO 5.0</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101d20;
+    color: white;
+    font: 15px system-ui, sans-serif;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+    opacity: .5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header, footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+}
+
+header strong {
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+small {
+    font-size: 11px;
+}
+
+.control {
+    background: #19483f;
+    border: 1px solid #ffffff77;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-weight: 800;
+}
+
+.control:enabled:hover {
+    background: #287467;
+}
+
+.table {
+    position: relative;
+    height: 650px;
+    isolation: isolate;
+    overflow: hidden;
+    border: 8px solid #704626;
+    border-radius: 28px;
+    background-color: #b78551;
+    background-image:
+        radial-gradient(#60402066 1px, transparent 2px),
+        radial-gradient(#f5d5a477 1px, transparent 2px),
+        radial-gradient(
+            ellipse at center,
+            #e7bb83,
+            #b78551 60%,
+            #79522f
+        );
+    background-size: 7px 9px, 11px 13px, 100% 100%;
+    box-shadow: inset 0 0 40px #38200c99;
+}
+
+.watermark {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    font-size: clamp(40px, 10vw, 120px);
+    font-weight: 900;
+    color: #70462625;
+    pointer-events: none;
+}
+
+.seat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 5;
+}
+
+.top {
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.left {
+    left: 12px;
+    top: 42%;
+    transform: translateY(-50%);
+}
+
+.right {
+    right: 12px;
+    top: 42%;
+    transform: translateY(-50%);
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid #b3a383;
+    background: #153b35;
+    padding: 8px 12px;
+    border-radius: 14px;
+    box-shadow: 0 5px 10px #0005;
+    transition: box-shadow .25s, border-color .25s;
+}
+
+.avatar.active {
+    border-color: #e8ff9a;
+    box-shadow: 0 0 22px #d5ff78;
+}
+
+.face {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    background: #37675c;
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.player-clock {
+    font-weight: 900;
+    color: #ddff9b;
+    font-size: 19px;
+    min-width: 24px;
+}
+
+.fan {
+    display: flex;
+    justify-content: center;
+    padding: 5px 9px;
+}
+
+.sidefan {
+    max-width: 105px;
+    flex-wrap: wrap;
+}
+
+.mini {
+    width: 37px;
+    height: 54px;
+    margin-left: -16px;
+    transform-origin: bottom center;
+}
+
+.mini:first-child {
+    margin-left: 0;
+}
+
+.back {
+    background: repeating-linear-gradient(
+        135deg,
+        #153d35 0 9px,
+        #235b4e 9px 18px
+    );
+    border: 3px solid #fff4d8;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    box-shadow: 3px 4px 7px #0006;
+}
+
+.back svg {
+    width: 68%;
+    height: 68%;
+}
+
+.center {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    z-index: 6;
+}
+
+.piles {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.deck, .card {
+    width: 94px;
+    height: 132px;
+}
+
+.deck {
+    position: relative;
+    box-shadow:
+        4px 4px #7d684f,
+        7px 7px #dfcbaa,
+        10px 10px #59432c;
+    transition: transform .2s;
+}
+
+.deck:enabled:hover {
+    transform: translateY(-5px);
+}
+
+.deck span {
+    position: absolute;
+    bottom: 5px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.card {
+    position: relative;
+    border: 4px solid #fff4d8;
+    border-radius: 12px;
+    background: var(--c, #263b46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 5px;
+    box-shadow: 0 5px 9px #0007;
+    flex-shrink: 0;
+    overflow: hidden;
+    text-shadow: 0 1px 3px #0005;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 12px 5px;
+    border: 1px solid #fff5;
+    background: #fff1;
+    border-radius: 50%;
+    transform: rotate(25deg);
+    pointer-events: none;
+}
+
+.card > * {
+    position: relative;
+}
+
+.number {
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.symbol {
+    font-size: 39px;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.name {
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.family {
+    font-size: 9px;
+    text-align: center;
+    margin-top: 4px;
+}
+
+.status {
+    background: #15342fee;
+    padding: 7px 12px;
+    border-radius: 15px;
+    font-weight: 800;
+    text-align: center;
+    max-width: 260px;
+}
+
+.clock {
+    font-size: 24px;
+    font-weight: 900;
+    text-shadow: 0 2px 5px #0006;
+}
+
+.timer {
+    width: 190px;
+    height: 8px;
+    background: #17322d99;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.timer-fill {
+    height: 100%;
+    background: #c4ff80;
+    transform-origin: left;
+}
+
+/* CARTAS DEL JUGADOR Y BOTONES LATERALES */
+
+.bottom {
+    position: absolute;
+    bottom: 9px;
+    left: 2%;
+    right: 2%;
+    text-align: center;
+    z-index: 8;
+}
+
+.hand-row {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 78px;
+    align-items: center;
+    gap: 6px;
+}
+
+.hand {
+    display: flex;
+    justify-content: safe center;
+    align-items: flex-end;
+    overflow-x: auto;
+    padding: 19px 12px 10px;
+    min-height: 166px;
+}
+
+.hand .card {
+    margin-left: -13px;
+    transition: transform .24s, filter .2s;
+}
+
+.hand .card:first-child {
+    margin-left: 0;
+}
+
+.hand .card:enabled:hover {
+    transform: translateY(-13px) rotate(0) !important;
+    z-index: 20;
+    filter: brightness(1.15);
+}
+
+.hand .card:disabled {
+    opacity: 1;
+    filter: brightness(.68) saturate(.7);
+}
+
+.hand .card:enabled {
+    outline: 2px solid #eaffae;
+    outline-offset: -5px;
+}
+
+.side-action {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.2;
+    padding: 11px 4px;
+}
+
+.atom {
+    background: #b62c40;
+    border: 2px solid #ffe8ae;
+    border-radius: 50%;
+    height: 68px;
+    transform: rotate(-7deg);
+}
+
+.atom.on {
+    background: #278646;
+}
+
+.me {
+    display: inline-flex;
+}
+
+/* ANIMACIONES DE CARTAS */
+
+.flight {
+    position: absolute !important;
+    z-index: 40 !important;
+    pointer-events: none;
+    margin: 0 !important;
+    will-change: transform;
+}
+
+.flight .back {
+    width: 94px;
+    height: 132px;
+}
+
+/* FLECHA ANIMADA */
+
+#arrow-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9;
+    overflow: visible;
+}
+
+.arrow-trail {
+    fill: none;
+    stroke: #ffef9c;
+    stroke-width: 3;
+    stroke-dasharray: 12 10;
+    opacity: .6;
+    animation: trail .65s linear infinite;
+}
+
+@keyframes trail {
+    to {
+        stroke-dashoffset: -44;
+    }
+}
+
+#movingArrow {
+    filter: drop-shadow(0 5px 4px #0008);
+}
+
+/* VENTANAS EMERGENTES */
+
+.modal {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: #071a18bb;
+    display: grid;
+    place-items: center;
+}
+
+.panel {
+    background: #173b35;
+    border: 2px solid #e3c49a;
+    border-radius: 20px;
+    padding: 22px;
+    width: min(90%, 420px);
+    text-align: center;
+    box-shadow: 0 10px 30px #0006;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.choices button {
+    padding: 9px;
+    border: 1px solid #fff8;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+/* CELEBRACIÓN DE VICTORIA */
+
+.confetti {
+    position: absolute;
+    top: -15px;
+    width: 10px;
+    height: 15px;
+    z-index: 55;
+    pointer-events: none;
+    animation: fall 2.7s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform:
+            translate(var(--drift), 700px)
+            rotate(720deg);
+    }
+}
+
+footer {
+    font-size: 12px;
+    color: #c6ddd2;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 650px) {
+    header {
+        padding: 7px;
+    }
+
+    header strong {
+        font-size: 17px;
+    }
+
+    .control {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .table {
+        border-width: 5px;
+    }
+
+    .left {
+        left: 3px;
+    }
+
+    .right {
+        right: 3px;
+    }
+
+    .avatar {
+        padding: 4px;
+        font-size: 11px;
+        gap: 4px;
+    }
+
+    .face {
+        width: 24px;
+        height: 24px;
+        font-size: 16px;
+    }
+
+    .sidefan {
+        max-width: 48px;
+    }
+
+    .sidefan .mini {
+        width: 23px;
+        height: 34px;
+        margin-left: -13px;
+    }
+
+    .card, .deck, .flight .back {
+        width: 72px;
+        height: 105px;
+    }
+
+    .symbol {
+        font-size: 30px;
+    }
+
+    .name {
+        font-size: 9px;
+    }
+
+    .piles {
+        gap: 12px;
+    }
+
+    .status {
+        font-size: 11px;
+        max-width: 180px;
+    }
+
+    .timer {
+        width: 140px;
+    }
+
+    .hand-row {
+        grid-template-columns: 48px minmax(0, 1fr) 48px;
+        gap: 2px;
+    }
+
+    .side-action {
+        font-size: 9px;
+        padding: 8px 2px;
+    }
+
+    .atom {
+        height: 48px;
+    }
+
+    .hand {
+        justify-content: safe center;
+        min-height: 142px;
+        padding: 16px 6px 10px;
+    }
+
+    .hand .card {
+        margin-left: -5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <strong>⚗ CHEMUNO</strong>
+        <br>
+        <small>THE PERIODIC CARD GAME</small>
+    </div>
+
+    <div>
+        <button class="control" onclick="rules()">
+            Reglas
+        </button>
+
+        <button class="control" onclick="start()">
+            Nueva partida
+        </button>
+    </div>
+</header>
+
+<main class="table" id="board">
+
+    <div class="watermark">CHEMUNO</div>
+
+    <svg id="arrow-layer">
+        <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffbd3"/>
+                <stop offset="45%" stop-color="#ffe775"/>
+                <stop offset="100%" stop-color="#946016"/>
+            </linearGradient>
+        </defs>
+
+        <path id="arrowPath" class="arrow-trail"/>
+
+        <g id="movingArrow" opacity="0">
+            <path
+                d="M-30 -9H5V-19L34 0 5 19V9H-30Z"
+                fill="#8c5718"
+                transform="translate(0 5)"
+            />
+
+            <path
+                d="M-30 -9H5V-19L34 0 5 19V9H-30Z"
+                fill="url(#gold)"
+                stroke="#fff2ae"
+                stroke-width="1.5"
+            />
+        </g>
+    </svg>
+
+    <div id="top" class="seat top"></div>
+    <div id="left" class="seat left"></div>
+    <div id="right" class="seat right"></div>
+
+    <div class="center">
+
+        <div id="direction" class="status"></div>
+
+        <div class="piles">
+            <button
+                id="deck"
+                class="deck back"
+                onclick="draw()"
+                aria-label="Robar carta">
+            </button>
+
+            <div id="pile"></div>
+        </div>
+
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <div id="clock" class="clock">10.0</div>
+
+        <div class="timer">
+            <div id="timerFill" class="timer-fill"></div>
+        </div>
+
+    </div>
+
+    <div class="bottom">
+
+        <div class="hand-row">
+
+            <div>
+                <button
+                    id="pass"
+                    class="control side-action"
+                    onclick="pass()"
+                    hidden>
+                    Pasar<br>turno »
+                </button>
+            </div>
+
+            <div id="hand" class="hand"></div>
+
+            <div>
+                <button
+                    id="atom"
+                    class="control side-action atom"
+                    onclick="callAtom()"
+                    hidden>
+                    ¡ÁTOMO!
+                </button>
+            </div>
+
+        </div>
+
+        <div id="me" class="avatar me"></div>
+
+    </div>
+
+    <div id="modal" class="modal" hidden>
+        <div id="panel" class="panel"></div>
+    </div>
+
+</main>
+
+<footer>
+    <span id="log" aria-live="polite"></span>
+    <b>WORLDGINEER · V5.0</b>
+</footer>
+
+<script>
+
 /* DATA */
-const $=id=>document.getElementById(id), names=['Tú','Marie','Dmitri','Lavoisier'], faces=['🧑‍🔬','👩‍🔬','👨‍🔬','🧑‍🔬'];const flask='<svg viewBox="0 0 100 100"><path d="M39 12H61 M43 12V39L18 82Q15 90 26 90H74Q85 90 82 82L57 39V12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 61H67L78 82Q79 85 73 85H27Q21 85 23 82Z" fill="#62e7c5"/><circle cx="47" cy="69" r="4" fill="white"/><circle cx="59" cy="77" r="3" fill="white"/></svg>';let g,timer,clockFrame,epoch=0,busy=false;
-function stopClock(){cancelAnimationFrame(clockFrame);$('clock').hidden=true;$('clocklabel').hidden=true}
-function countdown(){stopClock();const begin=performance.now();$('clock').hidden=false;$('clocklabel').hidden=false;function tick(now){let remaining=Math.max(0,10000-(now-begin));$('clockfill').style.transform=`scaleX(${remaining/10000})`;$('clocklabel').textContent=`Pensando… ${(remaining/1000).toFixed(1)} s`;if(remaining>0)clockFrame=requestAnimationFrame(tick)}tick(begin)}
-function fly(source,target,html,duration=340){if(!source||!target||matchMedia('(prefers-reduced-motion: reduce)').matches)return Promise.resolve();let board=document.querySelector('.table'),b=board.getBoundingClientRect(),a=source.getBoundingClientRect(),z=target.getBoundingClientRect();let wrapper=document.createElement('div');wrapper.className='flight';wrapper.innerHTML=html;wrapper.style.left=(a.left-b.left-board.clientLeft+(a.width-z.width)/2)+'px';wrapper.style.top=(a.top-b.top-board.clientTop+(a.height-z.height)/2)+'px';board.append(wrapper);let anim=wrapper.animate([{transform:'translate(0,0) scale(.8)',opacity:.8},{transform:`translate(${z.left+z.width/2-a.left-a.width/2}px,${z.top+z.height/2-a.top-a.height/2}px) scale(1)`,opacity:1}],{duration,easing:'cubic-bezier(.2,.75,.25,1)',fill:'forwards'});return anim.finished.catch(()=>{}).then(()=>wrapper.remove())}
 
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(){clearTimeout(timer);stopClock();busy=false;document.querySelectorAll('.flight').forEach(x=>x.remove());epoch++;$('modal').hidden=true;let d=shuffle([...base]);let h=names.map(()=>d.splice(0,7));let first=d.splice(d.findIndex(c=>c.k==='element'),1)[0];g={d,h,p:[first],f:first.f,t:0,dir:1,win:null,atom:false,drawn:null,msg:'¡Comienza el experimento!'};render()}
-function legal(c,p){let top=g.p.at(-1);if(c.k==='draw4')return !g.h[p].some(x=>x.f===g.f);return c.k==='wild'||c.f===g.f||(c.k==='element'&&top.k==='element'&&c.g!=null&&c.g===top.g)||(c.k!=='element'&&c.k===top.k)}
-function take(p,n){let count=0;while(n--){if(!g.d.length&&g.p.length>1)g.d=shuffle(g.p.splice(0,g.p.length-1));if(!g.d.length)break;g.h[p].push(g.d.pop());count++}return count}
-function next(p){return (p+g.dir+4)%4}async function play(p,i,f){if(busy||g.win!==null||g.t!==p||!g.h[p][i]||!legal(g.h[p][i],p))return;busy=true;stopClock();let e=epoch;let source=p===0?$('hand').children[i]:$( ['me','left','top','right'][p]).querySelector('.mini');await fly(source,$('pile').firstElementChild,card(g.h[p][i]));if(e!==epoch)return;busy=false;let c=g.h[p].splice(i,1)[0];g.p.push(c);g.f=c.f||f;g.msg=names[p]+' juega '+c.name; if(g.h[p].length===1){if(p===0&&!g.atom){take(0,2);g.msg+=' · Olvidaste ¡ÁTOMO! +2'}else g.msg+=' · ¡ÁTOMO!'}g.atom=false;g.drawn=null;if(c.k==='reverse')g.dir*=-1;let n=next(p);if(c.k==='skip'){g.msg+=' · '+names[n]+' pierde turno';n=next(n)}if(c.k==='draw2'||c.k==='draw4'){let q=take(n,c.k==='draw2'?2:4);g.msg+=' · '+names[n]+' roba '+q;n=next(n)}if(!g.h[p].length)g.win=p;g.t=n;render();schedule()}
-function choose(i){if(busy||g.t!==0||g.win!==null||!legal(g.h[0][i],0)||(g.drawn!==null&&g.drawn!==i))return;let c=g.h[0][i];if(c.f){play(0,i);return}show('<h2>Elige una familia</h2><div class="choices">'+Object.keys(colors).map((f,j)=>`<button style="background:${colors[f]}" onclick="wild(${i},${j})">${f}</button>`).join('')+'</div><p><button class="control" onclick="closeModal()">Cancelar</button></p>')}
-function wild(i,j){closeModal();play(0,i,Object.keys(colors)[j])}async function draw(){if(busy||g.t!==0||g.drawn!==null||g.win!==null)return;busy=true;let e=epoch;await fly($('deck'),$('hand').lastElementChild||$('me'),'<div class="card back">'+flask+'</div>');if(e!==epoch)return;busy=false;let n=take(0,1);g.drawn=n?g.h[0].length-1:-1;g.atom=false;g.msg=n?'Robaste una carta':'Mazo agotado';render();if(n)$('hand').lastElementChild?.classList.add('new-card')}function pass(){if(busy||g.t!==0||g.drawn===null||g.win!==null)return;g.t=next(0);g.drawn=null;g.atom=false;g.msg='Pasaste el turno';render();schedule()}function callAtom(){if(!busy&&g.t===0&&g.h[0].length===2&&g.win===null){g.atom=true;render()}}
-function schedule(){clearTimeout(timer);stopClock();if(g.win!==null||g.t===0)return;let e=epoch;countdown();const delay=1000+Math.floor(Math.random()*8501);timer=setTimeout(async()=>{if(e!==epoch)return;stopClock();let p=g.t;let choices=g.h[p].map((c,i)=>legal(c,p)?i:-1).filter(i=>i>=0);if(!choices.length){busy=true;await fly($('deck'),$(['me','left','top','right'][p]).querySelector('.fan'),'<div class="card back">'+flask+'</div>',240);if(e!==epoch)return;busy=false;let n=take(p,1);let i=g.h[p].length-1;if(n&&legal(g.h[p][i],p))choices=[i];else{g.msg=names[p]+' roba y pasa';g.t=next(p);render();schedule();return}}let i=choices[Math.floor(Math.random()*choices.length)],c=g.h[p][i],f=Object.keys(colors).sort((a,b)=>g.h[p].filter(x=>x.f===b).length-g.h[p].filter(x=>x.f===a).length)[0];play(p,i,f)},delay)}
-function face(p){return `<span class="face">${faces[p]}</span><span><b>${names[p]}</b><br><small>${g.h[p].length} cartas</small></span>`}function card(c,i=null){let interactive=i!==null;let ok=interactive&&g.t===0&&g.win===null&&legal(c,0)&&(g.drawn===null||g.drawn===i);let tag=interactive?'button':'div';return `<${tag} class="card" style="--c:${colors[c.f]||'#263b46'};${interactive?'transform:rotate('+Math.max(-9,Math.min(9,(i-(g.h[0].length-1)/2)*2))+'deg)':''}" ${interactive?`onclick="choose(${i})" ${ok?'':'disabled'} aria-label="${c.name}, ${c.f||'comodín'}"`:''}><span class="number">${c.n||'⚗'}</span><span class="symbol">${c.s}</span><span class="name">${c.name}</span><span class="family">${c.f||'Comodín'}${c.g?' · G'+c.g:''}</span></${tag}>`}
-function render(){for(let [id,p] of [['left',1],['top',2],['right',3]]){$(id).innerHTML=`<div class="avatar ${g.t===p&&g.win===null?'active':''}">${face(p)}</div><div class="fan ${id==='top'?'':'sidefan'}">${Array.from({length:Math.min(g.h[p].length,12)},(_,i)=>`<div class="mini back" style="transform:rotate(${(i-(Math.min(g.h[p].length,12)-1)/2)*5}deg)">${flask}</div>`).join('')}</div>`}$('me').innerHTML=face(0);$('me').classList.toggle('active',g.t===0&&g.win===null);$('deck').innerHTML=flask+`<span>${g.d.length} cartas</span>`;$('deck').disabled=g.t!==0||g.drawn!==null||g.win!==null;$('pile').innerHTML=card(g.p.at(-1));$('hand').innerHTML=g.h[0].map((c,i)=>card(c,i)).join('');$('direction').innerHTML=`${g.dir===1?'↻':'↺'} <span style="color:#fff;background:${colors[g.f]};padding:3px 7px;border-radius:8px">${g.f}</span>`;$('status').textContent=g.win!==null?(g.win===0?'¡Ganaste!':names[g.win]+' ganó'):g.t===0?'Tu turno · elige o roba':`Turno de ${names[g.t]}`;$('log').textContent=g.msg;$('pass').disabled=g.t!==0||g.drawn===null||g.win!==null;$('atom').disabled=g.t!==0||g.h[0].length!==2||g.atom||g.win!==null;$('atom').classList.toggle('on',g.atom);if(g.win!==null)show(`<h1>${g.win===0?'🏆 ¡Ganaste!':'¡Fin de la partida!'}</h1><p>${names[g.win]} se quedó sin cartas.</p><button class="control" onclick="start()">Jugar otra vez</button>`)}
-function show(s){$('panel').innerHTML=s;$('modal').hidden=false}function closeModal(){$('modal').hidden=true}function rules(){show('<h2>Reglas de CHEMUNO</h2><p>Juega por familia, grupo químico o acción igual. Roba una carta si no quieres o no puedes jugar; después solo puedes jugar esa carta o pasar.</p><p>⇌ Invierte · ⊘ Bloquea · +2 Roba dos · ⚗ Cambia familia · +4 Cambia familia y roba cuatro (solo si no tienes la familia activa).</p><p>Pulsa ¡ÁTOMO! antes de jugar tu penúltima carta. Si olvidas hacerlo, robas dos. Sin acumulación de penalizaciones. Las acciones son metáforas químicas.</p><button class="control" onclick="closeModal()">Volver</button>')}start();
-</script></html>
+const $ = id => document.getElementById(id);
+
+const names = ["Tú", "Marie", "Dmitri", "Lavoisier"];
+
+const faces = ["🧑‍🔬", "👩‍🔬", "👨‍🔬", "🧑‍🔬"];
+
+const seats = ["me", "left", "top", "right"];
+
+const TURN_TIME = 10000;
+
+const flask = `
+<svg viewBox="0 0 100 100">
+    <path
+        d="M39 12H61 M43 12V39L18 82
+        Q15 90 26 90H74Q85 90 82 82L57 39V12"
+        fill="none"
+        stroke="white"
+        stroke-width="5"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+    />
+    <path
+        d="M33 61H67L78 82Q79 85 73 85
+        H27Q21 85 23 82Z"
+        fill="#62e7c5"
+    />
+    <circle cx="47" cy="69" r="4" fill="white"/>
+    <circle cx="59" cy="77" r="3" fill="white"/>
+</svg>`;
+
+let g;
+let epoch = 0;
+let token = 0;
+let deadline = 0;
+let busy = false;
+
+let botTimer;
+let expiryTimer;
+let clockFrame;
+let arrowFrame;
+
+/* CONFIGURACIÓN DEL JUEGO */
+
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+
+    return array;
+}
+
+function stopTimers() {
+    clearTimeout(botTimer);
+    clearTimeout(expiryTimer);
+    cancelAnimationFrame(clockFrame);
+}
+
+function closeModal() {
+    $("modal").hidden = true;
+}
+
+function show(content) {
+    $("panel").innerHTML = content;
+    $("modal").hidden = false;
+}
+
+function start() {
+    stopTimers();
+    cancelAnimationFrame(arrowFrame);
+
+    epoch++;
+    token++;
+    busy = false;
+
+    closeModal();
+
+    $("movingArrow").setAttribute("opacity", 0);
+    $("arrowPath").setAttribute("d", "");
+
+    document.querySelectorAll(".flight, .confetti")
+        .forEach(element => element.remove());
+
+    let deck = shuffle([...base]);
+
+    let hands = names.map(() => deck.splice(0, 7));
+
+    let first = deck.splice(
+        deck.findIndex(card => card.k === "element"),
+        1
+    )[0];
+
+    g = {
+        d: deck,
+        h: hands,
+        p: [first],
+        f: first.f,
+        t: 0,
+        dir: 1,
+        win: null,
+        atom: false,
+        drawn: null,
+        msg: "¡Comienza el experimento!"
+    };
+
+    render();
+    beginTurn();
+}
+
+/* REGLAS DE LAS CARTAS */
+
+function legal(card, player) {
+    if (!card) return false;
+
+    let top = g.p.at(-1);
+
+    if (card.k === "draw4") {
+        return !g.h[player].some(
+            item => item.f === g.f
+        );
+    }
+
+    return (
+        card.k === "wild" ||
+        card.f === g.f ||
+        (
+            card.k === "element" &&
+            top.k === "element" &&
+            card.g != null &&
+            card.g === top.g
+        ) ||
+        (
+            card.k !== "element" &&
+            card.k === top.k
+        )
+    );
+}
+
+function next(player) {
+    return (player + g.dir + 4) % 4;
+}
+
+function avatar(player) {
+    return player === 0
+        ? $("me")
+        : $(seats[player]).querySelector(".avatar");
+}
+
+function point(element) {
+    let a = element.getBoundingClientRect();
+    let b = $("board").getBoundingClientRect();
+
+    return {
+        x: a.left - b.left - $("board").clientLeft + a.width / 2,
+        y: a.top - b.top - $("board").clientTop + a.height / 2
+    };
+}
+
+/* MOVIMIENTO DE LA FLECHA ENTRE JUGADORES */
+
+function animateArrow(from, to) {
+    cancelAnimationFrame(arrowFrame);
+
+    let a = point(avatar(from));
+    let b = point(avatar(to));
+
+    let cx = $("board").clientWidth / 2;
+    let cy = $("board").clientHeight * .42;
+
+    let mx = (a.x + b.x) / 2;
+    let my = (a.y + b.y) / 2;
+
+    let path = $("arrowPath");
+    let arrow = $("movingArrow");
+
+    path.setAttribute(
+        "d",
+        `M${a.x} ${a.y}
+         Q${mx + (mx - cx) * .45}
+         ${my + (my - cy) * .45}
+         ${b.x} ${b.y}`
+    );
+
+    path.style.opacity = ".65";
+
+    let length = path.getTotalLength();
+    let begin = performance.now();
+
+    function frame(now) {
+        let t = Math.min(1, (now - begin) / 650);
+
+        let distance = length * t * t * (3 - 2 * t);
+
+        let q = path.getPointAtLength(distance);
+
+        let u = path.getPointAtLength(
+            Math.max(0, distance - 2)
+        );
+
+        let v = path.getPointAtLength(
+            Math.min(length, distance + 2)
+        );
+
+        let angle = Math.atan2(
+            v.y - u.y,
+            v.x - u.x
+        ) * 180 / Math.PI;
+
+        arrow.setAttribute(
+            "transform",
+            `translate(${q.x} ${q.y}) rotate(${angle})`
+        );
+
+        arrow.setAttribute(
+            "opacity",
+            Math.min(1, t * 8, (1 - t) * 8)
+        );
+
+        if (t < 1) {
+            arrowFrame = requestAnimationFrame(frame);
+        } else {
+            path.style.opacity = "0";
+            arrow.setAttribute("opacity", "0");
+        }
+    }
+
+    arrowFrame = requestAnimationFrame(frame);
+}
+
+/* ANIMACIONES DE MOVIMIENTO DE CARTAS */
+
+async function fly(source, target, content, duration = 270) {
+    if (
+        !source ||
+        !target ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        return;
+    }
+
+    let a = point(source);
+    let b = point(target);
+
+    let wrapper = document.createElement("div");
+
+    wrapper.className = "flight";
+    wrapper.innerHTML = content;
+
+    $("board").append(wrapper);
+
+    wrapper.style.left =
+        (a.x - wrapper.offsetWidth / 2) + "px";
+
+    wrapper.style.top =
+        (a.y - wrapper.offsetHeight / 2) + "px";
+
+    let animation = wrapper.animate(
+        [
+            {
+                transform: "translate(0,0) scale(.75)",
+                opacity: .8
+            },
+            {
+                transform:
+                    `translate(${b.x - a.x}px,${b.y - a.y}px) scale(.85)`,
+                opacity: 1
+            }
+        ],
+        {
+            duration,
+            easing: "cubic-bezier(.2,.75,.25,1)",
+            fill: "forwards"
+        }
+    );
+
+    await animation.finished.catch(() => {});
+
+    wrapper.remove();
+}
+
+function takeOne(player) {
+    if (!g.d.length && g.p.length > 1) {
+        g.d = shuffle(
+            g.p.splice(0, g.p.length - 1)
+        );
+    }
+
+    if (!g.d.length) return false;
+
+    g.h[player].push(g.d.pop());
+
+    return true;
+}
+
+/* CADA CARTA ROBADA TIENE SU PROPIA ANIMACIÓN */
+
+async function collect(player, amount, session) {
+    let total = 0;
+
+    for (let i = 0; i < amount; i++) {
+
+        if (session !== epoch) return total;
+
+        if (!g.d.length && g.p.length <= 1) break;
+
+        let target = player === 0
+            ? $("hand")
+            : $(seats[player]).querySelector(".fan");
+
+        await fly(
+            $("deck"),
+            target,
+            `<div class="back">${flask}</div>`,
+            210
+        );
+
+        if (session !== epoch) return total;
+
+        if (takeOne(player)) {
+            total++;
+        }
+
+        render();
+    }
+
+    return total;
+}
+
+/* TEMPORIZADOR DE 10 SEGUNDOS */
+
+function updateClock(now = performance.now()) {
+    let remaining = Math.max(0, deadline - now);
+
+    let seconds = remaining / 1000;
+
+    let color = seconds > 5
+        ? "#c4ff80"
+        : seconds > 3
+            ? "#ffd65c"
+            : "#ff5353";
+
+    $("clock").textContent = seconds.toFixed(1);
+
+    $("clock").style.color = color;
+
+    $("timerFill").style.transform =
+        `scaleX(${remaining / TURN_TIME})`;
+
+    $("timerFill").style.background = color;
+
+    let clock = $("playerClock");
+
+    if (clock) {
+        clock.textContent = Math.ceil(seconds);
+        clock.style.color = color;
+    }
+
+    return remaining;
+}
+
+function beginTurn() {
+    stopTimers();
+
+    if (g.win !== null) return;
+
+    const currentToken = ++token;
+
+    deadline = performance.now() + TURN_TIME;
+
+    function tick(now) {
+        if (currentToken !== token) return;
+
+        if (updateClock(now) > 0) {
+            clockFrame = requestAnimationFrame(tick);
+        }
+    }
+
+    tick(performance.now());
+
+    expiryTimer = setTimeout(() => {
+        if (currentToken === token) {
+            expire();
+        }
+    }, TURN_TIME);
+
+    if (g.t !== 0) {
+        let delay = 1000 + Math.floor(
+            Math.random() * 8001
+        );
+
+        botTimer = setTimeout(() => {
+            if (currentToken === token) {
+                botPlay();
+            }
+        }, delay);
+    }
+}
+
+function finishTurn(to) {
+    stopTimers();
+
+    let from = g.t;
+
+    g.t = to;
+    g.drawn = null;
+    g.atom = false;
+
+    busy = false;
+
+    closeModal();
+
+    render();
+
+    animateArrow(from, to);
+
+    beginTurn();
+}
+
+function lockTurn() {
+    stopTimers();
+
+    token++;
+    busy = true;
+
+    closeModal();
+
+    render();
+}
+
+function expired() {
+    return performance.now() >= deadline;
+}
+
+async function expire() {
+    if (g.win !== null || busy) return;
+
+    let session = epoch;
+    let player = g.t;
+
+    lockTurn();
+
+    $("clock").textContent = "0.0";
+    $("timerFill").style.transform = "scaleX(0)";
+
+    if (g.drawn === null) {
+        await collect(player, 1, session);
+    }
+
+    if (session !== epoch) return;
+
+    g.msg = `${names[player]} agotó el tiempo.`;
+
+    finishTurn(next(player));
+}
+
+/* BOTÓN PASAR TURNO */
+
+async function pass() {
+    if (
+        busy ||
+        g.t !== 0 ||
+        g.win !== null
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    let session = epoch;
+
+    lockTurn();
+
+    if (g.drawn === null) {
+        await collect(0, 1, session);
+    }
+
+    if (session !== epoch) return;
+
+    g.msg = "Pasaste el turno.";
+
+    finishTurn(next(0));
+}
+
+/* ROBAR CARTAS */
+
+async function draw() {
+    if (
+        busy ||
+        g.t !== 0 ||
+        g.drawn !== null ||
+        g.win !== null
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    let session = epoch;
+    let currentToken = token;
+
+    busy = true;
+
+    render();
+
+    let amount = await collect(0, 1, session);
+
+    if (
+        session !== epoch ||
+        currentToken !== token
+    ) {
+        return;
+    }
+
+    g.drawn = amount
+        ? g.h[0].length - 1
+        : -1;
+
+    g.atom = false;
+    busy = false;
+
+    g.msg = amount
+        ? "Robaste una carta."
+        : "Mazo agotado.";
+
+    render();
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    if (
+        !amount ||
+        !legal(g.h[0][g.drawn], 0)
+    ) {
+        g.msg =
+            "No puedes jugar la carta robada. Puedes pasar.";
+
+        render();
+    }
+}
+
+/* BOTÓN ÁTOMO */
+
+function callAtom() {
+    if (
+        busy ||
+        g.t !== 0 ||
+        g.h[0].length !== 1 ||
+        g.win !== null
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    g.atom = true;
+    g.msg = "¡ÁTOMO! Declarado.";
+
+    render();
+}
+
+/* SELECCIÓN DE CARTAS */
+
+function choose(index) {
+    if (
+        busy ||
+        g.t !== 0 ||
+        g.win !== null ||
+        !legal(g.h[0][index], 0) ||
+        (
+            g.drawn !== null &&
+            g.drawn !== index
+        )
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    if (g.h[0][index].f) {
+        play(0, index);
+        return;
+    }
+
+    show(`
+        <h2>Elige una familia</h2>
+
+        <p>El tiempo sigue corriendo.</p>
+
+        <div class="choices">
+
+            ${Object.keys(colors).map((family, i) => `
+                <button
+                    style="background:${colors[family]}"
+                    onclick="wild(${index},${i})">
+                    ${family}
+                </button>
+            `).join("")}
+
+        </div>
+
+        <p>
+            <button class="control" onclick="closeModal()">
+                Cancelar
+            </button>
+        </p>
+    `);
+}
+
+function wild(index, familyIndex) {
+    closeModal();
+
+    play(
+        0,
+        index,
+        Object.keys(colors)[familyIndex]
+    );
+}
+
+/* JUGAR UNA CARTA */
+
+async function play(player, index, family) {
+    if (
+        busy ||
+        g.win !== null ||
+        g.t !== player ||
+        !legal(g.h[player][index], player) ||
+        (
+            g.drawn !== null &&
+            g.drawn !== index
+        )
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    let session = epoch;
+    let card = g.h[player][index];
+
+    if (!card.f && !family) return;
+
+    let declared = g.atom;
+
+    let source = player === 0
+        ? $("hand").children[index]
+        : $(seats[player]).querySelector(".mini");
+
+    lockTurn();
+
+    if (
+        player === 0 &&
+        g.h[player].length === 1 &&
+        !declared
+    ) {
+        await collect(0, 2, session);
+
+        if (session !== epoch) return;
+
+        g.msg =
+            "Olvidaste ¡ÁTOMO! Recibes dos cartas y pierdes el turno.";
+
+        finishTurn(next(player));
+
+        return;
+    }
+
+    await fly(
+        source,
+        $("pile").firstElementChild,
+        cardHTML(card)
+    );
+
+    if (session !== epoch) return;
+
+    g.h[player].splice(index, 1);
+
+    g.p.push(card);
+
+    g.f = card.f || family;
+
+    g.msg = `${names[player]} juega ${card.name}`;
+
+    if (
+        g.h[player].length === 1 &&
+        player !== 0
+    ) {
+        g.msg += " · ¡ÁTOMO!";
+    }
+
+    /* REVERSE */
+
+    if (card.k === "reverse") {
+        g.dir *= -1;
+
+        g.msg += " · Dirección invertida";
+    }
+
+    let target = next(player);
+
+    render();
+
+    /* BLOQUEO */
+
+    if (card.k === "skip") {
+        g.msg += ` · ${names[target]} bloqueado`;
+
+        target = next(target);
+    }
+
+    /* PENALIZACIONES ANIMADAS */
+
+    if (
+        card.k === "draw2" ||
+        card.k === "draw4"
+    ) {
+        let amount = await collect(
+            target,
+            card.k === "draw2" ? 2 : 4,
+            session
+        );
+
+        if (session !== epoch) return;
+
+        g.msg += ` · ${names[target]} roba ${amount}`;
+
+        target = next(target);
+    }
+
+    /* DETECTAR GANADOR */
+
+    if (!g.h[player].length) {
+        g.win = player;
+        busy = false;
+
+        render();
+        victory();
+
+        return;
+    }
+
+    finishTurn(target);
+}
+
+/* INTELIGENCIA ARTIFICIAL DE LOS BOTS */
+
+async function botPlay() {
+    if (
+        busy ||
+        g.t === 0 ||
+        g.win !== null
+    ) {
+        return;
+    }
+
+    if (expired()) {
+        expire();
+        return;
+    }
+
+    let player = g.t;
+    let session = epoch;
+    let currentToken = token;
+
+    let choices = g.h[player]
+        .map((card, index) =>
+            legal(card, player) ? index : -1
+        )
+        .filter(index => index >= 0);
+
+    if (!choices.length) {
+
+        busy = true;
+
+        render();
+
+        let amount = await collect(
+            player,
+            1,
+            session
+        );
+
+        if (
+            session !== epoch ||
+            currentToken !== token
+        ) {
+            return;
+        }
+
+        busy = false;
+
+        g.drawn = amount
+            ? g.h[player].length - 1
+            : -1;
+
+        if (expired()) {
+            expire();
+            return;
+        }
+
+        if (
+            !amount ||
+            !legal(g.h[player][g.drawn], player)
+        ) {
+            g.msg = `${names[player]} roba y pasa.`;
+
+            finishTurn(next(player));
+
+            return;
+        }
+
+        choices = [g.drawn];
+    }
+
+    let index = choices[
+        Math.floor(Math.random() * choices.length)
+    ];
+
+    let family = Object.keys(colors).sort(
+        (a, b) =>
+            g.h[player].filter(card => card.f === b).length -
+            g.h[player].filter(card => card.f === a).length
+    )[0];
+
+    play(player, index, family);
+}
+
+/* GENERAR EL DISEÑO DE LAS CARTAS */
+
+function cardHTML(card, index = null) {
+    let user = index !== null;
+
+    let enabled =
+        user &&
+        !busy &&
+        g.t === 0 &&
+        g.win === null &&
+        legal(card, 0) &&
+        (
+            g.drawn === null ||
+            g.drawn === index
+        );
+
+    let tag = user ? "button" : "div";
+
+    let angle = user
+        ? Math.max(
+            -9,
+            Math.min(
+                9,
+                (index - (g.h[0].length - 1) / 2) * 2
+            )
+        )
+        : 0;
+
+    return `
+        <${tag}
+            class="card"
+            style="
+                --c:${colors[card.f] || "#263b46"};
+                transform:rotate(${angle}deg)
+            "
+            ${user ? `
+                onclick="choose(${index})"
+                ${enabled ? "" : "disabled"}
+            ` : ""}
+        >
+
+            <span class="number">
+                ${card.n || "⚗"}
+            </span>
+
+            <span class="symbol">
+                ${card.s}
+            </span>
+
+            <span class="name">
+                ${card.name}
+            </span>
+
+            <span class="family">
+                ${card.f || "Comodín"}
+                ${card.g ? " · G" + card.g : ""}
+            </span>
+
+        </${tag}>
+    `;
+}
+
+function face(player) {
+    return `
+        <span class="face">
+            ${faces[player]}
+        </span>
+
+        <span>
+            <b>${names[player]}</b>
+            <br>
+            <small>${g.h[player].length} cartas</small>
+        </span>
+
+        ${
+            g.t === player && g.win === null
+                ? '<span id="playerClock" class="player-clock">10</span>'
+                : ""
+        }
+    `;
+}
+
+/* ACTUALIZAR EL TABLERO */
+
+function render() {
+    for (let player = 1; player < 4; player++) {
+
+        let amount = Math.min(
+            g.h[player].length,
+            12
+        );
+
+        let id = seats[player];
+
+        $(id).innerHTML = `
+
+            <div class="avatar ${
+                g.t === player && g.win === null
+                    ? "active"
+                    : ""
+            }">
+                ${face(player)}
+            </div>
+
+            <div class="fan ${
+                player === 2 ? "" : "sidefan"
+            }">
+
+                ${Array.from(
+                    {length: amount},
+                    (_, i) => `
+
+                        <div
+                            class="mini back"
+                            style="transform:rotate(
+                                ${(i - (amount - 1) / 2) * 5}deg
+                            )"
+                        >
+                            ${flask}
+                        </div>
+
+                    `
+                ).join("")}
+
+            </div>
+        `;
+    }
+
+    $("me").innerHTML = face(0);
+
+    $("me").classList.toggle(
+        "active",
+        g.t === 0 && g.win === null
+    );
+
+    $("deck").innerHTML = `
+        ${flask}
+        <span>${g.d.length} cartas</span>
+    `;
+
+    let myTurn = g.t === 0 && g.win === null;
+
+    $("deck").disabled =
+        !myTurn ||
+        busy ||
+        g.drawn !== null;
+
+    $("pile").innerHTML = cardHTML(
+        g.p.at(-1)
+    );
+
+    $("hand").innerHTML = g.h[0]
+        .map((card, i) => cardHTML(card, i))
+        .join("");
+
+    $("direction").innerHTML = `
+
+        ${g.dir === 1 ? "↻" : "↺"}
+
+        <span style="
+            background:${colors[g.f]};
+            padding:3px 7px;
+            border-radius:7px
+        ">
+            ${g.f}
+        </span>
+    `;
+
+    $("status").textContent =
+        g.win !== null
+            ? (
+                g.win === 0
+                    ? "¡Ganaste!"
+                    : names[g.win] + " ganó"
+            )
+            : g.t === 0
+                ? "Tu turno · ¡Juega!"
+                : "Turno de " + names[g.t];
+
+    /* PASAR TURNO SOLO DURANTE TU TURNO */
+
+    $("pass").hidden = !myTurn;
+
+    $("pass").disabled = busy;
+
+    /* ÁTOMO SOLO CUANDO TENGAS UNA CARTA */
+
+    $("atom").hidden =
+        !myTurn ||
+        g.h[0].length !== 1;
+
+    $("atom").disabled =
+        busy ||
+        g.atom;
+
+    $("atom").classList.toggle(
+        "on",
+        g.atom
+    );
+
+    $("atom").textContent = g.atom
+        ? "✓ ÁTOMO"
+        : "¡ÁTOMO!";
+
+    $("log").textContent = g.msg;
+
+    if (deadline) {
+        updateClock();
+    }
+}
+
+/* PANTALLA DE VICTORIA */
+
+function victory() {
+    stopTimers();
+
+    closeModal();
+
+    show(`
+
+        <h1 style="font-size:42px">
+            ${
+                g.win === 0
+                    ? "🏆 ¡GANASTE!"
+                    : "🏆 ¡" + names[g.win] + " ganó!"
+            }
+        </h1>
+
+        <p>
+            ${
+                g.win === 0
+                    ? "Te quedaste sin cartas."
+                    : names[g.win] + " se quedó sin cartas."
+            }
+        </p>
+
+        <h3>CHEMUNO</h3>
+
+        <button class="control" onclick="start()">
+            Jugar otra vez
+        </button>
+
+    `);
+
+    if (
+        g.win === 0 &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+        for (let i = 0; i < 65; i++) {
+
+            let element = document.createElement("i");
+
+            element.className = "confetti";
+
+            element.style.left =
+                Math.random() * 100 + "%";
+
+            element.style.background = [
+                "#ffe875",
+                "#8af2bb",
+                "#f26581",
+                "#5daeff"
+            ][i % 4];
+
+            element.style.setProperty(
+                "--drift",
+                (Math.random() * 200 - 100) + "px"
+            );
+
+            element.style.animationDelay =
+                Math.random() * .7 + "s";
+
+            $("board").append(element);
+
+            element.addEventListener(
+                "animationend",
+                () => element.remove(),
+                {once: true}
+            );
+        }
+    }
+}
+
+/* REGLAMENTO */
+
+function rules() {
+    show(`
+
+        <h2>Reglas de CHEMUNO</h2>
+
+        <p>
+            Juega por familia, grupo químico
+            o símbolo de acción.
+        </p>
+
+        <p>
+            Todos los jugadores tienen 10 segundos.
+        </p>
+
+        <p>
+            Puedes robar una carta y jugarla
+            o pasar tu turno.
+            Si pasas sin robar,
+            robas automáticamente.
+        </p>
+
+        <p>
+            ⇌ Reacción reversible<br>
+            ⊘ Gas inerte: bloqueo<br>
+            +2 Reacción en cadena<br>
+            ⚗ Transmutación<br>
+            +4 Reacción explosiva
+        </p>
+
+        <p>
+            El +4 solo puede jugarse si no
+            tienes cartas de la familia activa.
+        </p>
+
+        <p>
+            Cuando tengas una sola carta,
+            presiona ¡ÁTOMO! antes de jugarla.
+            Si lo olvidas, robas dos cartas
+            y pierdes el turno.
+        </p>
+
+        <p>
+            Las cartas especiales son metáforas químicas.
+        </p>
+
+        <button
+            class="control"
+            onclick="closeModal()">
+            Volver
+        </button>
+
+    `);
+}
+
+/* INICIAR PARTIDA */
+
+start();
+
+</script>
+</body>
+</html>
